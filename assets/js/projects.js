@@ -15,36 +15,55 @@
                sem bug e testado)
     destaque  true em UM projeto: ele vira o card grande no topo.
               Os demais vão para a grade, na ordem do array.
-
-  Para incluir AudioFix, ShortsEngine, Web Scraper e o jogo
-  Audaz quando estiverem prontos e testados, copie um bloco
-  abaixo, cole no array e preencha com os links reais. Exemplo:
-
-    {
-      titulo: "Audaz",
-      descricao: "Jogo jogável no navegador: ...",
-      tags: ["JavaScript", "Jogo"],
-      github: "https://github.com/tassonogueira/...",
-      demo: "https://...",
-      destaque: false
-    },
   ============================================================
 */
 const PROJETOS = [
+  {
+    titulo: "AudioFlix",
+    descricao: "Central completa de músicas, discografias e playlists, com downloads e reparo e conversão de áudio em lote em uma única plataforma.",
+    tags: ["React", "TypeScript", "Node.js"],
+    github: "https://github.com/tassonogueira/AudioFlix",
+    demo: "https://audioflix-bwkk.onrender.com/",
+    destaque: true
+  },
+  {
+    titulo: "ShortsEngine",
+    descricao: "Automação com IA para criar vídeos verticais para Reels, Shorts e TikTok: roteiro, narração, legendas, renderização e metadados a partir de uma ideia.",
+    tags: ["Python", "IA generativa", "FFmpeg"],
+    github: "https://github.com/tassonogueira/shorts-engine-ia",
+    demo: "https://shorts-engine-ia.onrender.com",
+    destaque: false
+  },
+  {
+    titulo: "Web Scraper Generator",
+    descricao: "Extrai produtos — nome, preço e imagem — de lojas virtuais, com paginação automática, deduplicação e exportação em CSV, JSON e SQL.",
+    tags: ["React", "TypeScript", "Express"],
+    github: "https://github.com/tassonogueira/web-scraper-generator",
+    demo: "https://web-scraper-generator.onrender.com",
+    destaque: false
+  },
+  {
+    titulo: "Audaz — Batedor de Comboio",
+    descricao: "Jogo web de estratégia e carreira inspirado na rotina real de um batedor de escolta de cargas especiais: rotas, comboios, imprevistos e progressão profissional.",
+    tags: ["React", "TypeScript", "Tailwind CSS"],
+    github: "https://github.com/tassonogueira/Audaz---Batedor-Game-V.02",
+    demo: "https://audaz-batedor.onrender.com",
+    destaque: false
+  },
   {
     titulo: "Calculadora do Motorista",
     descricao: "Aplicação para definir metas de ganhos e ajudar motoristas de aplicativos de mobilidade a gerenciar e otimizar tempo e corridas.",
     tags: ["React", "TypeScript", "APIs"],
     github: "https://github.com/tassonogueira/Calculadora-do-Motorista-",
     demo: "",
-    destaque: true
+    destaque: false
   },
   {
     titulo: "Santo Café",
     descricao: "Landing page criada como atividade complementar, com foco em apresentação visual, estrutura de página e fundamentos de front-end.",
     tags: ["HTML", "CSS", "JavaScript"],
     github: "https://github.com/tassonogueira/LandingPage_SantoCafe",
-    demo: "",
+    demo: "https://tassonogueira.github.io/LandingPage_SantoCafe/",
     destaque: false
   },
   {

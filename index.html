@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio de Antônio Nogueira, desenvolvedor júnior em evolução com TypeScript, React e Firebase.">
+  <title>Antônio Nogueira — Portfólio</title>
+  <style>
+    :root{--bg:#f7f8fa;--surface:#fff;--ink:#17202b;--muted:#5d6b7a;--line:#dfe5ec;--accent:#14532d;--accent2:#1d7a4f;--soft:#eaf4ee;--radius:18px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+    a{color:var(--accent2);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-weight:800;color:var(--ink);letter-spacing:-.02em}
+    .brand span{color:var(--accent2)}
+    nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.95rem}
+    nav a{color:var(--muted);font-weight:600}
+    .hero{padding:84px 0 64px;background:linear-gradient(135deg,#fff 0%,var(--soft) 100%);border-bottom:1px solid var(--line)}
+    .eyebrow{display:inline-block;padding:5px 12px;border:1px solid #bcd8c7;border-radius:999px;background:#fff;color:var(--accent);font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+    h1{max-width:780px;margin:22px 0 18px;font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.05;letter-spacing:-.045em}
+    h1 em{color:var(--accent2);font-style:normal}
+    .lead{max-width:720px;margin:0;color:var(--muted);font-size:clamp(1.05rem,2vw,1.25rem)}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .button{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:700}
+    .button.secondary{background:#fff;color:var(--accent)}
+    .button:hover{text-decoration:none;transform:translateY(-1px)}
+    section{padding:72px 0}
+    section.alt{background:#fff;border-block:1px solid var(--line)}
+    .section-head{max-width:720px;margin-bottom:34px}
+    .kicker{margin:0 0 8px;color:var(--accent2);font-size:.82rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+    h2{margin:0 0 12px;font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.15;letter-spacing:-.03em}
+    .section-head p,.muted{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 10px 30px rgba(23,32,43,.05)}
+    .card h3{margin:0 0 10px;font-size:1.25rem;letter-spacing:-.02em}
+    .card p{margin:0;color:var(--muted)}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px;padding:0;list-style:none}
+    .tags li{padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--accent);font-size:.8rem;font-weight:700}
+    .project-link{font-weight:800}
+    .about{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:start}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+    .panel p:first-child{margin-top:0}.panel p:last-child{margin-bottom:0}
+    .facts{margin:0;padding:0;list-style:none}
+    .facts li{padding:13px 0;border-bottom:1px solid var(--line)}
+    .facts li:first-child{padding-top:0}.facts li:last-child{border:0;padding-bottom:0}
+    .facts strong{display:block;color:var(--muted);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+    .timeline{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .year{font-size:2rem;font-weight:850;letter-spacing:-.04em;color:var(--accent2)}
+    .timeline ul{margin:14px 0 0;padding-left:20px;color:var(--muted)}
+    .timeline li+li{margin-top:8px}
+    .stack{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .stack .card{text-align:left}
+    .stack-mark{display:grid;place-items:center;width:48px;height:48px;margin-bottom:18px;border-radius:14px;background:var(--accent);color:#fff;font-weight:850}
+    .contact{text-align:center}
+    .contact .section-head{margin-inline:auto}
+    footer{padding:28px 0;border-top:1px solid var(--line);background:#fff;color:var(--muted);font-size:.92rem}
+    .footer-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    @media (max-width:860px){.grid,.stack{grid-template-columns:1fr}.about,.timeline{grid-template-columns:1fr}.hero{padding:58px 0 48px}section{padding:54px 0}}
+    @media (max-width:560px){.wrap{width:calc(100% - 28px)}.nav{align-items:flex-start;flex-direction:column;padding:16px 0;gap:10px}nav{gap:6px 16px}.actions .button{width:100%}.card,.panel{padding:22px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#inicio">Antônio <span>Nogueira</span></a>
+      <nav aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#evolucao">Evolução</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#stack">Stack</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <div class="hero">
+      <div class="wrap">
+        <span class="eyebrow">Desenvolvedor júnior · Porto Alegre/RS</span>
+        <h1>Construindo produtos web com <em>TypeScript, React e Firebase</em>.</h1>
+        <p class="lead">Sou Antônio Nogueira, desenvolvedor em evolução. Transformo estudos e ideias em projetos reais, com atenção a interfaces claras, código organizado e aprendizado contínuo.</p>
+        <div class="actions">
+          <a class="button" href="#projetos">Ver projetos</a>
+          <a class="button secondary" href="https://github.com/tassonogueira" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="sobre">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Sobre</p>
+          <h2>Aprendizado aplicado a projetos reais</h2>
+          <p>Minha trajetória na programação vem sendo construída com prática constante: primeiro os fundamentos da web e, depois, aplicações mais completas com tipagem, componentes e serviços em nuvem.</p>
+        </div>
+        <div class="about">
+          <div class="panel">
+            <p>Gosto de entender o problema antes de escrever código e de evoluir cada projeto em etapas pequenas e verificáveis. Busco escrever soluções simples de usar, fáceis de manter e bem apresentadas em qualquer tamanho de tela.</p>
+            <p>Este portfólio reúne uma seleção do que venho desenvolvendo e mostra, com transparência, o caminho de quem está consolidando a base como desenvolvedor júnior.</p>
+          </div>
+          <div class="panel">
+            <ul class="facts">
+              <li><strong>Foco atual</strong>TypeScript, React, Firebase e APIs</li>
+              <li><strong>Base</strong>HTML, CSS e JavaScript</li>
+              <li><strong>Forma de trabalho</strong>Projetos práticos, versionamento com Git e GitHub</li>
+              <li><strong>Localização</strong>Porto Alegre, Brasil</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="evolucao">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Evolução</p>
+          <h2>De 2025 a 2026</h2>
+          <p>Um resumo honesto da progressão dos estudos e dos projetos publicados no GitHub.</p>
+        </div>
+        <div class="timeline">
+          <article class="card">
+            <div class="year">2025</div>
+            <h3>Fundamentos e primeiras páginas</h3>
+            <ul>
+              <li>Estudos de HTML, CSS e JavaScript, com exercícios de layout e responsividade.</li>
+              <li>Criação de páginas e landing pages, incluindo o projeto Santo Café.</li>
+              <li>Primeiros repositórios públicos e prática de versionamento com Git e GitHub.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="year">2026</div>
+            <h3>Aplicações com TypeScript e React</h3>
+            <ul>
+              <li>Aprofundamento em TypeScript, React, Firebase e integração com APIs.</li>
+              <li>Desenvolvimento de produtos voltados a problemas reais, como a Calculadora do Motorista.</li>
+              <li>Projetos de loja online e publicação deste portfólio com GitHub Pages.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projetos">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Projetos</p>
+          <h2>Seleção de trabalhos</h2>
+          <p>Projetos publicados no GitHub que representam diferentes etapas e interesses da minha evolução.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3>Calculadora do Motorista</h3>
+            <p>Aplicação para definir metas de ganhos e ajudar motoristas de aplicativos de mobilidade a gerenciar e otimizar tempo e corridas.</p>
+            <ul class="tags"><li>TypeScript</li><li>Produto real</li></ul>
+            <a class="project-link" href="https://github.com/tassonogueira/Calculadora-do-Motorista-" target="_blank" rel="noopener noreferrer">Ver no GitHub →</a>
+          </article>
+          <article class="card">
+            <h3>Santo Café</h3>
+            <p>Landing page criada como atividade complementar, com foco em apresentação visual, estrutura de página e fundamentos de front-end.</p>
+            <ul class="tags"><li>JavaScript</li><li>Landing page</li></ul>
+            <a class="project-link" href="https://github.com/tassonogueira/LandingPage_SantoCafe" target="_blank" rel="noopener noreferrer">Ver no GitHub →</a>
+          </article>
+          <article class="card">
+            <h3>E-commerce / Blacktie</h3>
+            <p>Projeto de loja online em TypeScript, voltado à experiência de vitrine e à construção de uma presença digital para vendas.</p>
+            <ul class="tags"><li>TypeScript</li><li>Loja online</li></ul>
+            <a class="project-link" href="https://github.com/tassonogueira/E-comerce" target="_blank" rel="noopener noreferrer">Ver no GitHub →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="stack">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Stack</p>
+          <h2>Tecnologias em foco</h2>
+          <p>Ferramentas que uso e continuo aprofundando nos meus projetos.</p>
+        </div>
+        <div class="stack">
+          <article class="card"><div class="stack-mark">TS</div><h3>TypeScript</h3><p>Tipagem para escrever código mais previsível, legível e fácil de evoluir.</p></article>
+          <article class="card"><div class="stack-mark">Re</div><h3>React</h3><p>Interfaces componentizadas e responsivas para aplicações web modernas.</p></article>
+          <article class="card"><div class="stack-mark">Fb</div><h3>Firebase</h3><p>Serviços em nuvem para apoiar aplicações web, dados e autenticação.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contato">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Contato</p>
+          <h2>Vamos conversar?</h2>
+          <p>Você pode conhecer meu código, acompanhar minha evolução e falar comigo pelo GitHub.</p>
+        </div>
+        <a class="button" href="https://github.com/tassonogueira" target="_blank" rel="noopener noreferrer">github.com/tassonogueira</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>© 2026 Antônio Nogueira</span>
+      <span>Portfólio construído com HTML e CSS · Publicado com GitHub Pages</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antônio Nogueira — Portfólio</title>
+<meta name="description" content="Desenvolvedor júnior: front-end, criação de jogos e ferramentas comerciais personalizadas. Porto Alegre/RS.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--pink:#ff2e88;--cyan:#22d3ee;--gold:#fbbf24;--ink:#0b0618;--panel:rgba(16,8,38,.82)}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--ink);color:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+/* HUD */
+.hud{position:fixed;inset:0;pointer-events:none;z-index:50}
+.hud .clock{position:absolute;top:14px;right:16px;text-align:right;font-weight:800;letter-spacing:.08em;text-shadow:0 2px 12px #000}
+.hud .clock .time{font-size:26px;color:#fff}
+.hud .clock .stars{font-size:20px;letter-spacing:.2em;color:#3f3f5a}
+.hud .clock .stars .on{color:var(--gold);text-shadow:0 0 12px var(--gold)}
+.hud .clock .cash{color:#4ade80;font-size:18px}
+.hud .map{position:absolute;left:16px;bottom:16px;width:104px;height:104px;border-radius:50%;border:3px solid rgba(255,255,255,.75);background:radial-gradient(circle at 35% 35%,#134e4a,#0f172a 70%);overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+.hud .map:before,.hud .map:after{content:"";position:absolute;background:rgba(255,255,255,.35)}
+.hud .map:before{left:0;right:0;top:48%;height:7px;transform:rotate(-18deg)}
+.hud .map:after{top:0;bottom:0;left:55%;width:7px;transform:rotate(12deg)}
+.hud .map .pin{position:absolute;left:52%;top:44%;width:12px;height:12px;border-radius:50%;background:var(--pink);border:2px solid #fff;box-shadow:0 0 14px var(--pink);z-index:2}
+.hud .map .lbl{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:9px;font-weight:800;letter-spacing:.14em;z-index:2;text-shadow:0 1px 6px #000}
+/* Hero / menu */
+.hero{min-height:100svh;position:relative;display:flex;align-items:center;padding:96px 6vw 140px;background:linear-gradient(90deg,rgba(11,6,24,.96) 0%,rgba(11,6,24,.88) 30%,rgba(11,6,24,.45) 55%,rgba(11,6,24,.05) 80%),url('assets/hero-antonio-desenho-jogo.webp') right center/auto 100% no-repeat}
+.hero:before{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(180deg,transparent,#0b0618),repeating-linear-gradient(90deg,transparent 0 46px,rgba(34,211,238,.25) 46px 48px)}
+.sun{position:absolute;right:8vw;top:16vh;width:190px;height:190px;border-radius:50%;background:linear-gradient(180deg,#fde68a,#ff2e88);opacity:.9;filter:blur(1px)}
+.city{position:absolute;left:0;right:0;bottom:0;height:180px;background:#0b0618;clip-path:polygon(0 100%,0 55%,6% 55%,6% 30%,12% 30%,12% 62%,19% 62%,19% 18%,26% 18%,26% 48%,34% 48%,34% 8%,42% 8%,42% 58%,50% 58%,50% 26%,58% 26%,58% 66%,66% 66%,66% 14%,74% 14%,74% 52%,82% 52%,82% 34%,90% 34%,90% 60%,100% 60%,100% 100%)}
+.hero .inner{position:relative;z-index:2;max-width:760px}
+.kicker{font-weight:800;letter-spacing:.35em;font-size:12px;color:var(--cyan);text-shadow:0 0 14px rgba(34,211,238,.8)}
+h1{font-size:clamp(52px,11vw,118px);line-height:.92;font-style:italic;font-weight:900;text-transform:uppercase;text-shadow:4px 4px 0 var(--pink),-2px -2px 0 rgba(34,211,238,.7)}
+h1 span{display:block;color:var(--gold)}
+.tag{margin:18px 0 8px;font-size:clamp(17px,2.6vw,22px);font-weight:600;text-shadow:0 2px 10px rgba(0,0,0,.6);max-width:560px}
+.menu{margin-top:30px;display:grid;gap:10px;max-width:420px}
+.menu a{pointer-events:auto;background:var(--panel);border-left:6px solid var(--pink);padding:14px 18px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;transform:skewX(-8deg);transition:.2s}
+.menu a:hover,.menu a:focus{background:var(--pink);transform:skewX(-8deg) translateX(10px)}
+.menu a small{float:right;color:var(--gold)}
+section{padding:90px 6vw;position:relative}
+h2{font-size:clamp(34px,6vw,58px);font-style:italic;font-weight:900;text-transform:uppercase;margin-bottom:8px}
+h2 em{color:var(--pink);font-style:italic}
+.sub{color:#c4b5fd;max-width:640px;margin-bottom:36px;font-size:17px}
+#sobre{background:linear-gradient(180deg,#0b0618,#172554)}
+.about-wrap{display:flex;gap:36px;align-items:center;flex-wrap:wrap}
+.about-txt{flex:1 1 420px;min-width:280px}
+.about-img{flex:0 1 340px;width:min(340px,100%);border:2px solid var(--pink);box-shadow:10px 10px 0 rgba(34,211,238,.55);transform:rotate(1.5deg);display:block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;max-width:900px}
+.stat{background:var(--panel);border:1px solid rgba(34,211,238,.4);padding:20px;transform:skewX(-6deg)}
+.stat b{display:block;font-size:30px;color:var(--gold)}
+.stat span{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#c4b5fd}
+#skills{background:linear-gradient(180deg,#172554,#3b0764)}
+.skill{max-width:720px;margin-bottom:20px}
+.skill .row{display:flex;justify-content:space-between;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px}
+.bar{height:14px;background:#1e1b4b;border:1px solid rgba(255,255,255,.35);transform:skewX(-12deg);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink));transition:width 1.2s ease}
+#projetos{background:linear-gradient(180deg,#3b0764,#500724)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid rgba(255,46,136,.45);padding:24px;position:relative;transition:.2s}
+.card:hover{transform:translateY(-6px);border-color:var(--gold)}
+.card .mission{font-size:11px;font-weight:800;letter-spacing:.3em;color:var(--cyan)}
+.card h3{font-size:26px;margin:8px 0;font-style:italic}
+.card p{color:#ddd6fe;line-height:1.55;margin-bottom:16px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.tags span{font-size:11px;font-weight:700;letter-spacing:.08em;border:1px solid rgba(251,191,36,.6);color:var(--gold);padding:4px 9px;border-radius:99px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--pink);padding:11px 18px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:13px;transform:skewX(-8deg)}
+.btn.ghost{background:transparent;border:2px solid var(--cyan);color:var(--cyan)}
+#contato{background:linear-gradient(180deg,#500724,#0b0618);text-align:left;padding-bottom:170px}
+.toast{position:fixed;left:50%;bottom:130px;transform:translate(-50%,30px);background:rgba(0,0,0,.88);border:2px solid var(--gold);color:#fff;padding:14px 26px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;opacity:0;pointer-events:none;transition:.4s;z-index:60;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast small{display:block;color:var(--gold);letter-spacing:.3em;font-size:11px;margin-top:4px}
+footer{padding:26px 6vw 150px;color:#a78bfa;font-size:14px;background:#0b0618}
+.lang{position:fixed;top:14px;left:16px;z-index:70;display:flex;gap:6px;background:var(--panel);border:1px solid rgba(34,211,238,.55);padding:6px;transform:skewX(-8deg)}
+.lang button{pointer-events:auto;cursor:pointer;background:transparent;border:0;color:#c4b5fd;font:inherit;font-weight:900;font-size:13px;letter-spacing:.1em;padding:7px 10px}
+.lang button[aria-pressed="true"]{background:var(--pink);color:#fff}
+.lang button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* Polish / motion (performático: transform+opacity) */
+::selection{background:var(--pink);color:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--cyan),var(--pink),var(--gold));z-index:80}
+.cursor-glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(255,46,136,.14),rgba(34,211,238,.07) 42%,transparent 68%);transform:translate(-50%,-50%);opacity:0;transition:opacity .35s;mix-blend-mode:screen}
+.hero{background-position:calc(100% + var(--px,0px)) calc(50% + var(--py,0px))}
+.hero .inner>*{animation:rise .85s cubic-bezier(.2,.8,.2,1) both}
+.hero .inner>*:nth-child(2){animation-delay:.08s}.hero .inner>*:nth-child(3){animation-delay:.16s}.hero .inner>*:nth-child(4){animation-delay:.24s}
+.menu a{animation:menuIn .65s cubic-bezier(.2,.8,.2,1) both;position:relative;overflow:hidden}
+.menu a:nth-child(1){animation-delay:.30s}.menu a:nth-child(2){animation-delay:.38s}.menu a:nth-child(3){animation-delay:.46s}.menu a:nth-child(4){animation-delay:.54s}.menu a:nth-child(5){animation-delay:.62s}
+.menu a:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);transition:transform .55s ease}
+.menu a:hover:after,.menu a:focus-visible:after{transform:translateX(120%)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes menuIn{from{opacity:0;transform:skewX(-8deg) translateX(-24px)}to{opacity:1;transform:skewX(-8deg)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+.about-img{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.about-img:hover{transform:rotate(0) translateY(-5px);box-shadow:14px 14px 0 rgba(34,211,238,.7)}
+.stat{transition:transform .35s ease,border-color .35s}
+.stat:hover{transform:skewX(-6deg) translateY(-4px);border-color:var(--gold)}
+.bar i{position:relative;transition:width 1.25s cubic-bezier(.2,.8,.2,1)}
+.bar i:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{0%,55%{transform:translateX(-110%)}90%,100%{transform:translateX(110%)}}
+.grid{perspective:1100px}
+.card{transform-style:preserve-3d;will-change:transform;transition:transform .28s ease,border-color .28s,box-shadow .28s}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.13),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{border-color:var(--gold);box-shadow:0 22px 48px rgba(0,0,0,.42)}
+.card:hover:before{opacity:1}
+.btn{transition:transform .22s ease,filter .22s,background .22s,color .22s}
+.btn:hover{transform:skewX(-8deg) translateY(-2px);filter:brightness(1.12)}
+.hud .clock .stars .on{display:inline-block;animation:starPop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes starPop{from{transform:scale(.6)}to{transform:scale(1)}}
+.hud .map .pin{animation:pinPulse 2.2s ease-in-out infinite}
+@keyframes pinPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,46,136,.55)}50%{box-shadow:0 0 0 10px rgba(255,46,136,0)}}
+.toast{transition:opacity .35s,transform .45s cubic-bezier(.2,1.25,.35,1)}
+.toast.show{transform:translate(-50%,0) scale(1.02)}
+@media(hover:none){.cursor-glow{display:none}.card:hover{transform:none}}
+@media(max-width:640px){.lang{top:10px;left:10px}.lang button{padding:6px 8px;font-size:12px}.hud .map{width:78px;height:78px}.hud .clock .time{font-size:20px}.sun{width:120px;height:120px}.hero{padding:300px 6vw 150px;align-items:flex-end;background:linear-gradient(180deg,rgba(11,6,24,.18) 0%,rgba(11,6,24,.32) 38%,rgba(11,6,24,.88) 72%),url('assets/hero-antonio-desenho-jogo.webp') center top/auto 58% no-repeat}h1{font-size:52px}.menu{max-width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}.cursor-glow{display:none}}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div><div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div class="lang" role="group" aria-label="Idioma / Language / Idioma">
+  <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+  <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  <button type="button" data-lang="es" aria-pressed="false">ES</button>
+</div>
+<div class="hud" aria-hidden="true">
+  <div class="clock"><div class="time" id="clock">--:--</div><div class="stars" id="stars">☆☆☆☆☆</div><div class="cash" id="cash">$ 000000</div></div>
+  <div class="map"><div class="pin"></div><div class="lbl">PORTO ALEGRE</div></div>
+</div>
+
+<header class="hero" id="inicio">
+  <div class="inner">
+    <p class="kicker" data-i18n="kicker">MODO HISTÓRIA · PORTO ALEGRE/RS</p>
+    <h1>Antônio <span>Nogueira</span></h1>
+    <p class="tag" data-i18n="tag">Desenvolvedor júnior. Front-end, criação de jogos e ferramentas comerciais personalizadas conforme a necessidade de cada negócio.</p>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="#projetos">▶ <span data-i18n="menuProjects">Jogar — Projetos</span> <small>07</small></a>
+      <a href="#sobre" data-i18n="menuAbout">Sobre mim</a>
+      <a href="#skills" data-i18n="menuSkills">Habilidades</a>
+      <a href="#contato" data-i18n="menuContact">Contato</a>
+      <a href="https://github.com/tassonogueira" target="_blank" rel="noopener">GitHub <small>↗</small></a>
+    </nav>
+  </div>
+</header>
+
+<section id="sobre" class="reveal">
+  <div class="about-wrap">
+  <div class="about-txt">
+  <h2 data-i18n-html="aboutTitle">Personagem <em>desbloqueado</em></h2>
+  <p class="sub" data-i18n="aboutSub">Evolução real, projeto a projeto: dos exercícios de HTML/CSS/JS a produtos no ar, testáveis pelo link. Poucos projetos, funcionando, seguros e sem bug conhecido.</p>
+  <div class="stats">
+    <div class="stat"><b data-count="7">07</b><span data-i18n="statProjects">Projetos no portfólio</span></div>
+    <div class="stat"><b data-count="5">05</b><span data-i18n="statDemos">Demos testáveis</span></div>
+    <div class="stat"><b>POA</b><span data-i18n="statCity">Porto Alegre / RS</span></div>
+    <div class="stat"><b>JR</b><span data-i18n="statEvolving">Em evolução constante</span></div>
+  </div>
+  </div>
+  <img class="about-img" src="assets/sobre-antonio-desenho-jogo.webp" alt="Antônio Nogueira sorrindo, desenho estilo jogo neon em Porto Alegre" loading="lazy">
+  </div>
+</section>
+
+<section id="skills" class="reveal">
+  <h2 data-i18n-html="skillsTitle">Habilidades <em>em progresso</em></h2>
+  <p class="sub" data-i18n="skillsSub">Barras honestas de desenvolvedor júnior: o que já uso em projeto real, sem inflar nível.</p>
+  <div class="skill"><div class="row"><span>HTML / CSS</span><span>80%</span></div><div class="bar"><i data-w="80"></i></div></div>
+  <div class="skill"><div class="row"><span>JavaScript / TypeScript</span><span>70%</span></div><div class="bar"><i data-w="70"></i></div></div>
+  <div class="skill"><div class="row"><span data-i18n="skillReact">React / Front-end</span><span>65%</span></div><div class="bar"><i data-w="65"></i></div></div>
+  <div class="skill"><div class="row"><span data-i18n="skillGames">Jogos web</span><span>60%</span></div><div class="bar"><i data-w="60"></i></div></div>
+  <div class="skill"><div class="row"><span data-i18n="skillTools">Ferramentas comerciais / APIs</span><span>65%</span></div><div class="bar"><i data-w="65"></i></div></div>
+</section>
+
+<section id="projetos" class="reveal">
+  <h2 data-i18n-html="projectsTitle">Missões <em>concluídas</em></h2>
+  <p class="sub" data-i18n="projectsSub">Cada missão abre de verdade: clica em “Testar ao vivo” e usa o projeto, sem precisar instalar nada.</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="contato" class="reveal">
+  <h2 data-i18n-html="contactTitle">Próxima <em>missão?</em></h2>
+  <p class="sub" data-i18n="contactSub">Precisa de um site, um jogo ou uma ferramenta feita para o teu negócio? Me chama pelo GitHub e a gente desenha a missão.</p>
+  <div class="btns">
+    <a class="btn" href="https://github.com/tassonogueira" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="btn ghost" href="#inicio" data-i18n="backMenu">Voltar ao menu</a>
+  </div>
+</section>
+<footer data-i18n="footer">Antônio Nogueira · Porto Alegre/RS · Front-end, jogos e ferramentas comerciais personalizadas.</footer>
+<div class="toast" id="toast" data-i18n-html="toast">Missão concluída<small>+ respeito</small></div>
+
+<script>
+const I18N={
+pt:{htmlLang:"pt-BR",title:"Antônio Nogueira — Portfólio",meta:"Desenvolvedor júnior: front-end, criação de jogos e ferramentas comerciais personalizadas. Porto Alegre/RS.",kicker:"MODO HISTÓRIA · PORTO ALEGRE/RS",tag:"Desenvolvedor júnior. Front-end, criação de jogos e ferramentas comerciais personalizadas conforme a necessidade de cada negócio.",menuProjects:"Jogar — Projetos",menuAbout:"Sobre mim",menuSkills:"Habilidades",menuContact:"Contato",aboutTitle:"Personagem <em>desbloqueado</em>",aboutSub:"Evolução real, projeto a projeto: dos exercícios de HTML/CSS/JS a produtos no ar, testáveis pelo link. Poucos projetos, funcionando, seguros e sem bug conhecido.",statProjects:"Projetos no portfólio",statDemos:"Demos testáveis",statEvolving:"Em evolução constante",skillsTitle:"Habilidades <em>em progresso</em>",skillsSub:"Barras honestas de desenvolvedor júnior: o que já uso em projeto real, sem inflar nível.",skillReact:"React / Front-end",skillGames:"Jogos web",skillTools:"Ferramentas comerciais / APIs",projectsTitle:"Missões <em>concluídas</em>",projectsSub:"Cada missão abre de verdade: clica em “Testar ao vivo” e usa o projeto, sem precisar instalar nada.",contactTitle:"Próxima <em>missão?</em>",contactSub:"Precisa de um site, um jogo ou uma ferramenta feita para o teu negócio? Me chama pelo GitHub e a gente desenha a missão.",backMenu:"Voltar ao menu",footer:"Antônio Nogueira · Porto Alegre/RS · Front-end, jogos e ferramentas comerciais personalizadas.",toast:"Missão concluída<small>+ respeito</small>",statCity:"Porto Alegre / RS",menuLabel:"Menu principal",mission:"MISSÃO",live:"Testar ao vivo ↗",code:"Código"},
+en:{htmlLang:"en",title:"Antônio Nogueira — Portfolio",meta:"Junior developer: front-end, game creation and custom commercial tools. Porto Alegre, Brazil.",kicker:"STORY MODE · PORTO ALEGRE, BRAZIL",tag:"Junior developer. Front-end, game creation and custom commercial tools tailored to each business.",menuProjects:"Play — Projects",menuAbout:"About me",menuSkills:"Skills",menuContact:"Contact",aboutTitle:"Character <em>unlocked</em>",aboutSub:"Real progress, project by project: from HTML/CSS/JS exercises to live products you can test from the link. Few projects, working, safe and with no known bugs.",statProjects:"Projects in the portfolio",statDemos:"Testable demos",statEvolving:"Constantly improving",skillsTitle:"Skills <em>in progress</em>",skillsSub:"Honest junior-developer bars: what I already use in real projects, without inflating my level.",skillReact:"React / Front-end",skillGames:"Web games",skillTools:"Commercial tools / APIs",projectsTitle:"Missions <em>completed</em>",projectsSub:"Every mission really opens: click “Try it live” and use the project, no installation needed.",contactTitle:"Next <em>mission?</em>",contactSub:"Need a website, a game or a tool built for your business? Reach me on GitHub and we will design the mission.",backMenu:"Back to menu",footer:"Antônio Nogueira · Porto Alegre, Brazil · Front-end, games and custom commercial tools.",toast:"Mission completed<small>+ respect</small>",statCity:"Porto Alegre, Brazil",menuLabel:"Main menu",mission:"MISSION",live:"Try it live ↗",code:"Code"},
+es:{htmlLang:"es",title:"Antônio Nogueira — Portafolio",meta:"Desarrollador junior: front-end, creación de juegos y herramientas comerciales personalizadas. Porto Alegre, Brasil.",kicker:"MODO HISTORIA · PORTO ALEGRE, BRASIL",tag:"Desarrollador junior. Front-end, creación de juegos y herramientas comerciales personalizadas según la necesidad de cada negocio.",menuProjects:"Jugar — Proyectos",menuAbout:"Sobre mí",menuSkills:"Habilidades",menuContact:"Contacto",aboutTitle:"Personaje <em>desbloqueado</em>",aboutSub:"Evolución real, proyecto a proyecto: de los ejercicios de HTML/CSS/JS a productos en línea, comprobables desde el enlace. Pocos proyectos, funcionando, seguros y sin errores conocidos.",statProjects:"Proyectos en el portafolio",statDemos:"Demos comprobables",statEvolving:"En evolución constante",skillsTitle:"Habilidades <em>en progreso</em>",skillsSub:"Barras honestas de desarrollador junior: lo que ya uso en proyectos reales, sin inflar el nivel.",skillReact:"React / Front-end",skillGames:"Juegos web",skillTools:"Herramientas comerciales / APIs",projectsTitle:"Misiones <em>completadas</em>",projectsSub:"Cada misión se abre de verdad: haz clic en «Probar en vivo» y usa el proyecto, sin instalar nada.",contactTitle:"¿Próxima <em>misión?</em>",contactSub:"¿Necesitas un sitio, un juego o una herramienta hecha para tu negocio? Escríbeme por GitHub y diseñamos la misión.",backMenu:"Volver al menú",footer:"Antônio Nogueira · Porto Alegre, Brasil · Front-end, juegos y herramientas comerciales personalizadas.",toast:"Misión completada<small>+ respeto</small>",statCity:"Porto Alegre, Brasil",menuLabel:"Menú principal",mission:"MISIÓN",live:"Probar en vivo ↗",code:"Código"}
+};
+const projetos=[
+{n:"AudioFlix",d:{pt:"Busca e reprodução de áudio com capas e resultados reais, direto no navegador.",en:"Audio search and playback with real covers and results, right in the browser.",es:"Búsqueda y reproducción de audio con portadas y resultados reales, directo en el navegador."},t:{pt:["Web App","API","Áudio"],en:["Web App","API","Audio"],es:["Web App","API","Audio"]},demo:"https://audioflix-bwkk.onrender.com/",repo:"https://github.com/tassonogueira/AudioFlix"},
+{n:"ShortsEngine",d:{pt:"Gera roteiro de vídeo vertical de 30s sobre qualquer tema digitado, com gancho, cenas e legenda.",en:"Generates a 30-second vertical video script on any topic you type, with hook, scenes and caption.",es:"Genera un guion de video vertical de 30s sobre cualquier tema escrito, con gancho, escenas y descripción."},t:{pt:["IA","Vídeo","TypeScript"],en:["AI","Video","TypeScript"],es:["IA","Video","TypeScript"]},demo:"https://shorts-engine-ia.onrender.com",repo:"https://github.com/tassonogueira/shorts-engine-ia"},
+{n:"Web Scraper Generator",d:{pt:"Cole o link de uma loja e extraia imagens, nomes e preços em ZIP, CSV ou JSON.",en:"Paste a store link and extract images, names and prices as ZIP, CSV or JSON.",es:"Pega el enlace de una tienda y extrae imágenes, nombres y precios en ZIP, CSV o JSON."},t:{pt:["Scraping","E-commerce","IA"],en:["Scraping","E-commerce","AI"],es:["Scraping","E-commerce","IA"]},demo:"https://web-scraper-generator.onrender.com",repo:"https://github.com/tassonogueira/web-scraper-generator"},
+{n:"Audaz",d:{pt:"Jogo web jogável: crie o personagem, escolha o veículo e a dificuldade e entre na pista.",en:"Playable web game: create your character, pick a vehicle and difficulty, and hit the road.",es:"Juego web jugable: crea el personaje, elige el vehículo y la dificultad y entra en la pista."},t:{pt:["Jogo","Canvas","Web"],en:["Game","Canvas","Web"],es:["Juego","Canvas","Web"]},demo:"https://audaz-batedor.onrender.com",repo:"https://github.com/tassonogueira/Audaz---Batedor-Game-V.02"},
+{n:"Santo Café",d:{pt:"Landing page comercial completa, publicada e navegável.",en:"Complete commercial landing page, published and browsable.",es:"Landing page comercial completa, publicada y navegable."},t:{pt:["Landing Page","HTML/CSS"],en:["Landing Page","HTML/CSS"],es:["Landing Page","HTML/CSS"]},demo:"https://tassonogueira.github.io/LandingPage_SantoCafe/",repo:"https://github.com/tassonogueira/LandingPage_SantoCafe"},
+{n:{pt:"Calculadora do Motorista",en:"Driver Calculator",es:"Calculadora del Conductor"},d:{pt:"Ferramenta de cálculo financeiro para o dia a dia na estrada. Código aberto no GitHub.",en:"Financial calculation tool for everyday life on the road. Open code on GitHub.",es:"Herramienta de cálculo financiero para el día a día en la carretera. Código abierto en GitHub."},t:{pt:["Ferramenta","TypeScript"],en:["Tool","TypeScript"],es:["Herramienta","TypeScript"]},repo:"https://github.com/tassonogueira/Calculadora-do-Motorista-"},
+{n:"E-commerce",d:{pt:"Loja virtual com catálogo e fluxo de compra. Código aberto no GitHub.",en:"Online store with catalog and checkout flow. Open code on GitHub.",es:"Tienda virtual con catálogo y flujo de compra. Código abierto en GitHub."},t:{pt:["E-commerce","React"],en:["E-commerce","React"],es:["E-commerce","React"]},repo:"https://github.com/tassonogueira/E-comerce"}
+];
+let lang=localStorage.getItem('portfolio-lang');
+if(!I18N[lang])lang='pt';
+function renderProjects(){const L=I18N[lang];
+document.getElementById('grid').innerHTML=projetos.map((p,i)=>`
+<article class="card reveal" style="--d:${i*0.07}s"><p class="mission">${L.mission} ${String(i+1).padStart(2,'0')}</p><h3>${typeof p.n==='string'?p.n:p.n[lang]}</h3><p>${p.d[lang]}</p>
+<div class="tags">${p.t[lang].map(t=>`<span>${t}</span>`).join('')}</div>
+<div class="btns">${p.demo?`<a class="btn" href="${p.demo}" target="_blank" rel="noopener">${L.live}</a>`:''}
+<a class="btn ghost" href="${p.repo}" target="_blank" rel="noopener">${L.code}</a></div></article>`).join('');}
+function setLang(next){lang=I18N[next]?next:'pt';const L=I18N[lang];
+localStorage.setItem('portfolio-lang',lang);
+document.documentElement.lang=L.htmlLang;document.title=L.title;
+document.querySelector('meta[name="description"]').setAttribute('content',L.meta);
+document.querySelector('.menu').setAttribute('aria-label',L.menuLabel);
+document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=L[el.dataset.i18n];});
+document.querySelectorAll('[data-i18n-html]').forEach(el=>{el.innerHTML=L[el.dataset.i18nHtml];});
+document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+renderProjects();}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+setLang(lang);
+
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer=matchMedia('(hover:hover) and (pointer:fine)').matches;
+// Reveal de seções/cards (reobserva após troca de idioma)
+const revealIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revealIO.unobserve(e.target);}}),{threshold:.14});
+function watchReveals(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>(reduced||!('IntersectionObserver' in window))?el.classList.add('in'):revealIO.observe(el));}
+watchReveals();
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>requestAnimationFrame(watchReveals)));
+// Barra de progresso + parallax leve do hero (rAF, sem layout thrash)
+const progress=document.getElementById('progress'),hero=document.querySelector('.hero');let ticking=false;
+function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{
+ const max=document.documentElement.scrollHeight-innerHeight;
+ progress.style.transform=`scaleX(${max>0?scrollY/max:0})`;
+ if(!reduced&&scrollY<innerHeight)hero.style.setProperty('--py',(scrollY*.08)+'px');
+ ticking=false;});}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+// Glow do cursor + parallax do mouse só desktop
+if(finePointer&&!reduced){const glow=document.getElementById('cursorGlow');
+ addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';glow.style.opacity='1';
+  if(scrollY<innerHeight){hero.style.setProperty('--px',((e.clientX/innerWidth-.5)*-14)+'px');}},{passive:true});
+ document.addEventListener('mouseleave',()=>glow.style.opacity='0');}
+// Tilt sutil + spotlight nos cards (delegação: sobrevive à troca de idioma)
+if(finePointer&&!reduced){const grid=document.getElementById('grid');
+ grid.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;
+  const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  c.style.setProperty('--mx',(x*100)+'%');c.style.setProperty('--my',(y*100)+'%');
+  c.style.transform=`translateY(-6px) rotateX(${(.5-y)*5}deg) rotateY(${(x-.5)*5}deg)`;});
+ grid.addEventListener('pointerleave',()=>grid.querySelectorAll('.card').forEach(c=>c.style.transform=''),true);}
+// Contadores dos stats ao entrar
+function countUp(el){const end=+el.dataset.count;if(reduced){el.textContent=String(end).padStart(2,'0');return;}
+ const t0=performance.now();(function step(t){const k=Math.min(1,(t-t0)/900);
+  el.textContent=String(Math.round(end*(1-Math.pow(1-k,3)))).padStart(2,'0');
+  if(k<1)requestAnimationFrame(step);})(t0);}
+const statIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){countUp(e.target);statIO.unobserve(e.target);}}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>statIO.observe(el));
+
+function tick(){const d=new Date();document.getElementById('clock').textContent=
+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+tick();setInterval(tick,10000);
+
+const secs=[...document.querySelectorAll('section,header')];let seen=new Set(),cash=0;
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!seen.has(e.target.id)){
+seen.add(e.target.id);const from=cash;cash+=250;const cashEl=document.getElementById('cash');if(reduced){cashEl.textContent='$ '+String(cash).padStart(6,'0');}else{const t0=performance.now();(function step(t){const k=Math.min(1,(t-t0)/650);cashEl.textContent='$ '+String(Math.round(from+(cash-from)*(1-Math.pow(1-k,3)))).padStart(6,'0');if(k<1)requestAnimationFrame(step);})(t0);}
+const n=Math.min(5,seen.size);document.getElementById('stars').innerHTML=
+'<span class="on">'+'★'.repeat(n)+'</span>'+'☆'.repeat(5-n);
+if(seen.size>1){const t=document.getElementById('toast');t.classList.add('show');
+setTimeout(()=>t.classList.remove('show'),2200);}
+e.target.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');
+}})},{threshold:.35});
+secs.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>

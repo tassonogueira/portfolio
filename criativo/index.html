@@ -115,6 +115,22 @@ footer{padding:26px 6vw 150px;color:#a78bfa;font-size:14px;background:#0b0618}
 .toast.show{transform:translate(-50%,0) scale(1.02)}
 @media(hover:none){.cursor-glow{display:none}.card:hover{transform:none}}
 @media(max-width:640px){.lang{top:10px;left:10px}.lang button{padding:6px 8px;font-size:12px}.hud .map{width:78px;height:78px}.hud .clock .time{font-size:20px}.sun{width:120px;height:120px}.hero{padding:300px 6vw 150px;align-items:flex-end;background:linear-gradient(180deg,rgba(11,6,24,.18) 0%,rgba(11,6,24,.32) 38%,rgba(11,6,24,.88) 72%),url('assets/hero-antonio-desenho-jogo.webp') center top/auto 58% no-repeat}h1{font-size:52px}.menu{max-width:100%}}
+/* Responsividade: celular pequeno/grande, tablet, desktop */
+img{max-width:100%;height:auto}
+body{overflow-x:clip}
+h1{font-size:clamp(44px,11vw,118px);overflow-wrap:break-word}
+h2{font-size:clamp(30px,6vw,58px)}
+.tag{font-size:clamp(16px,2.6vw,22px)}
+.lang button{min-height:44px;min-width:44px}
+.menu a{min-height:52px;display:flex;align-items:center;gap:8px}
+.menu a small{margin-left:auto;float:none}
+.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+.grid{grid-template-columns:1fr}
+@media(min-width:641px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1025px){.grid{grid-template-columns:repeat(3,1fr)}section{padding:96px 7vw}}
+@media(min-width:641px) and (max-width:1024px){.hero{padding:110px 6vw 150px;background:linear-gradient(90deg,rgba(11,6,24,.96),rgba(11,6,24,.72) 52%,rgba(11,6,24,.18)),url('assets/hero-antonio-desenho-jogo.webp') right center/auto 92% no-repeat}.hero .inner{max-width:62%}.about-wrap{flex-wrap:nowrap}.about-img{flex-basis:300px}}
+@media(max-width:640px){.hero{min-height:100svh;padding:max(280px,42svh) 20px 132px}.hero .inner{width:100%}h1{font-size:clamp(42px,13.5vw,56px)}.kicker{letter-spacing:.22em;font-size:11px}.menu{max-width:100%}.hud .clock{top:10px;right:12px}.hud .clock .stars{font-size:15px}.hud .clock .cash{font-size:14px}.hud .map{left:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:72px;height:72px}section{padding:64px 20px}.about-txt{min-width:0;flex-basis:100%}.about-img{width:min(320px,92%);margin-inline:auto}.stats{grid-template-columns:repeat(2,1fr)}.card{padding:20px}.btns .btn{flex:1 1 140px}.toast{width:min(92vw,420px);bottom:104px}footer{padding:24px 20px 124px}}
+@media(max-width:380px){.lang{padding:4px}.lang button{min-width:40px;padding:6px}.hud .clock .time{font-size:17px}.stats{grid-template-columns:1fr 1fr;gap:10px}.stat{padding:14px}.skill .row{font-size:13px;gap:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}.cursor-glow{display:none}}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>

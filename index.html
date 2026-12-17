@@ -190,9 +190,9 @@ body[data-screen="completo"] #sobre,body[data-screen="completo"] #skills,body[da
 .back-menu-fixed{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:75;background:var(--pink);padding:13px 18px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;transform:skewX(-8deg);box-shadow:0 12px 34px rgba(0,0,0,.5);display:none}
 body[data-screen="sobre"] .back-menu-fixed,body[data-screen="skills"] .back-menu-fixed,body[data-screen="projetos"] .back-menu-fixed,body[data-screen="contato"] .back-menu-fixed,body[data-screen="completo"] .back-menu-fixed{display:block}
 @media(max-width:640px) and (orientation:portrait){
- .hero-photo{object-position:center 10%}
- .hero:after{background:linear-gradient(0deg,rgba(11,6,24,.97) 0%,rgba(11,6,24,.88) 34%,transparent 62%)}
- .hero .inner{padding:96px 20px 108px;max-width:none}
+ .hero-photo{width:165%;height:100svh;max-width:none;object-fit:cover;object-position:78% 6%;transform:translateX(-38%)}
+ .hero:after{background:linear-gradient(90deg,rgba(11,6,24,.92) 0%,rgba(11,6,24,.68) 42%,rgba(11,6,24,.16) 72%,transparent 100%),linear-gradient(0deg,rgba(11,6,24,.97) 0%,rgba(11,6,24,.78) 30%,transparent 62%)}
+ .hero .inner{padding:96px 20px 72px;padding-bottom:72px;max-width:none} .hero .press-start{align-self:center;margin-top:34px;text-align:center}
  #menu{padding:84px 16px 96px;align-items:end}
  #menu:before{background:linear-gradient(0deg,rgba(11,6,24,.98) 0%,rgba(11,6,24,.92) 58%,rgba(11,6,24,.35)),url('assets/hero-antonio-desenho-jogo.webp') center top/auto 52% no-repeat}
  #menu .menu-wrap{padding:20px}

@@ -60,6 +60,7 @@ h2 em{color:var(--pink);font-style:italic}
 .card{background:var(--panel);border:1px solid rgba(255,46,136,.45);padding:24px;position:relative;transition:.2s}
 .card:hover{transform:translateY(-6px);border-color:var(--gold)}
 .card .mission{font-size:11px;font-weight:800;letter-spacing:.3em;color:var(--cyan)}
+.card .wip{display:inline-block;margin-left:8px;padding:3px 8px;border:1px solid var(--gold);color:var(--gold);border-radius:99px;letter-spacing:.12em}
 .card h3{font-size:26px;margin:8px 0;font-style:italic}
 .card p{color:#ddd6fe;line-height:1.55;margin-bottom:16px}
 .tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
@@ -258,7 +259,7 @@ body[data-screen="sobre"] .back-menu-fixed,body[data-screen="skills"] .back-menu
     <h2 data-i18n-html="menuTitle">Menu <em>principal</em></h2>
     <p class="sub" data-i18n="menuSub">Escolhe para onde queres ir.</p>
     <nav class="menu" aria-label="Menu principal">
-      <a href="#projetos">▶ <span data-i18n="menuProjects">Jogar — Projetos</span> <small>11</small></a>
+      <a href="#projetos">▶ <span data-i18n="menuProjects">Jogar — Projetos</span> <small>12</small></a>
       <a href="#sobre" data-i18n="menuAbout">Sobre mim</a>
       <a href="#skills" data-i18n="menuSkills">Habilidades</a>
       <a href="#contato" data-i18n="menuContact">Contato</a>
@@ -275,8 +276,8 @@ body[data-screen="sobre"] .back-menu-fixed,body[data-screen="skills"] .back-menu
   <h2 data-i18n-html="aboutTitle">Personagem <em>desbloqueado</em></h2>
   <p class="sub" data-i18n="aboutSub">Evolução real, projeto a projeto: dos exercícios de HTML/CSS/JS a produtos no ar, testáveis pelo link. Poucos projetos, funcionando, seguros e sem bug conhecido.</p>
   <div class="stats">
-    <div class="stat"><b data-count="11">11</b><span data-i18n="statProjects">Projetos no portfólio</span></div>
-    <div class="stat"><b data-count="9">09</b><span data-i18n="statDemos">Demos testáveis</span></div>
+    <div class="stat"><b data-count="12">12</b><span data-i18n="statProjects">Projetos no portfólio</span></div>
+    <div class="stat"><b data-count="10">10</b><span data-i18n="statDemos">Demos testáveis</span></div>
     <div class="stat"><b>POA</b><span data-i18n="statCity">Porto Alegre / RS</span></div>
     <div class="stat"><b>JR</b><span data-i18n="statEvolving">Em evolução constante</span></div>
   </div>
@@ -324,6 +325,7 @@ const projetos=[
 {n:"ShortsEngine",d:{pt:"Gera roteiro de vídeo vertical de 30s sobre qualquer tema digitado, com gancho, cenas e legenda.",en:"Generates a 30-second vertical video script on any topic you type, with hook, scenes and caption.",es:"Genera un guion de video vertical de 30s sobre cualquier tema escrito, con gancho, escenas y descripción."},t:{pt:["IA","Vídeo","TypeScript"],en:["AI","Video","TypeScript"],es:["IA","Video","TypeScript"]},demo:"https://shorts-engine-ia.onrender.com",repo:"https://github.com/tassonogueira/shorts-engine-ia"},
 {n:"Web Scraper Generator",d:{pt:"Cole o link de uma loja e extraia imagens, nomes e preços em ZIP, CSV ou JSON.",en:"Paste a store link and extract images, names and prices as ZIP, CSV or JSON.",es:"Pega el enlace de una tienda y extrae imágenes, nombres y precios en ZIP, CSV o JSON."},t:{pt:["Scraping","E-commerce","IA"],en:["Scraping","E-commerce","AI"],es:["Scraping","E-commerce","IA"]},demo:"https://web-scraper-generator.onrender.com",repo:"https://github.com/tassonogueira/web-scraper-generator"},
 {n:"Audaz",d:{pt:"Jogo web jogável: crie o personagem, escolha o veículo e a dificuldade e entre na pista.",en:"Playable web game: create your character, pick a vehicle and difficulty, and hit the road.",es:"Juego web jugable: crea el personaje, elige el vehículo y la dificultad y entra en la pista."},t:{pt:["Jogo","Canvas","Web"],en:["Game","Canvas","Web"],es:["Juego","Canvas","Web"]},demo:"https://audaz-batedor.onrender.com",repo:"https://github.com/tassonogueira/Audaz---Batedor-Game-V.02"},
+{n:"Audaz 3D",badge:{pt:"EM ANDAMENTO",en:"IN PROGRESS",es:"EN CURSO"},d:{pt:"Em andamento: versão 3D do Audaz, mundo aberto navegável com 29 missões de escolta, pilotos PE, BM e PRF e marcos como Beira-Rio, Arena, Cristo e Elevador Lacerda. Jogável, ainda em desenvolvimento.",en:"In progress: 3D version of Audaz, a navigable open world with 29 escort missions, PE, BM and PRF riders and landmarks such as Beira-Rio, Arena, Christ the Redeemer and Lacerda Elevator. Playable, still in development.",es:"En curso: versión 3D de Audaz, mundo abierto navegable con 29 misiones de escolta, pilotos PE, BM y PRF y lugares como Beira-Rio, Arena, Cristo y Elevador Lacerda. Jugable, aún en desarrollo."},t:{pt:["Jogo","3D","Em andamento"],en:["Game","3D","In progress"],es:["Juego","3D","En curso"]},demo:"https://audaz-3d.pages.dev/"},
 {n:"Neon Breaker",d:{pt:"Jogo de quebrar blocos em Canvas, com vidas, níveis, recorde e controles no mouse, toque e teclado.",en:"Canvas brick-breaker game with lives, levels, high score and mouse, touch and keyboard controls.",es:"Juego de romper bloques en Canvas, con vidas, niveles, récord y controles con ratón, tacto y teclado."},t:{pt:["Jogo","Canvas","JavaScript"],en:["Game","Canvas","JavaScript"],es:["Juego","Canvas","JavaScript"]},demo:"https://tassonogueira.github.io/neon-breaker/",repo:"https://github.com/tassonogueira/neon-breaker"},
 {n:"Memória Neon",d:{pt:"Jogo da memória com três níveis, cronômetro, jogadas e recorde salvo no navegador.",en:"Memory game with three levels, timer, move counter and browser-saved high score.",es:"Juego de memoria con tres niveles, cronómetro, jugadas y récord guardado en el navegador."},t:{pt:["Jogo","JavaScript","Responsivo"],en:["Game","JavaScript","Responsive"],es:["Juego","JavaScript","Responsive"]},demo:"https://tassonogueira.github.io/memoria-neon/",repo:"https://github.com/tassonogueira/memoria-neon"},
 {n:"OrçaFácil",d:{pt:"Gerador de orçamentos comerciais com itens, desconto, resumo copiável e impressão em PDF.",en:"Commercial quote generator with items, discount, copyable summary and PDF printing.",es:"Generador de presupuestos comerciales con ítems, descuento, resumen copiable e impresión en PDF."},t:{pt:["Ferramenta comercial","Front-end"],en:["Business tool","Front-end"],es:["Herramienta comercial","Front-end"]},demo:"https://tassonogueira.github.io/orcafacil/",repo:"https://github.com/tassonogueira/orcafacil"},
@@ -336,10 +338,10 @@ let lang=localStorage.getItem('portfolio-lang');
 if(!I18N[lang])lang='en';
 function renderProjects(){const L=I18N[lang];
 document.getElementById('grid').innerHTML=projetos.map((p,i)=>`
-<article class="card reveal" style="--d:${i*0.07}s"><p class="mission">${L.mission} ${String(i+1).padStart(2,'0')}</p><h3>${typeof p.n==='string'?p.n:p.n[lang]}</h3><p>${p.d[lang]}</p>
+<article class="card reveal" style="--d:${i*0.07}s"><p class="mission">${L.mission} ${String(i+1).padStart(2,'0')}${p.badge?` <span class="wip">${p.badge[lang]}</span>`:""}</p><h3>${typeof p.n==='string'?p.n:p.n[lang]}</h3><p>${p.d[lang]}</p>
 <div class="tags">${p.t[lang].map(t=>`<span>${t}</span>`).join('')}</div>
 <div class="btns">${p.demo?`<a class="btn" href="${p.demo}" target="_blank" rel="noopener">${L.live}</a>`:''}
-<a class="btn ghost" href="${p.repo}" target="_blank" rel="noopener">${L.code}</a></div></article>`).join('');}
+${p.repo?`<a class="btn ghost" href="${p.repo}" target="_blank" rel="noopener">${L.code}</a>`:""}</div></article>`).join('');}
 function setLang(next){lang=I18N[next]?next:'en';const L=I18N[lang];
 localStorage.setItem('portfolio-lang',lang);
 document.documentElement.lang=L.htmlLang;document.title=L.title;
